@@ -84,7 +84,7 @@ def main() -> None:
         "LICENSE_apotheosis_emc": ROOT / "LICENSE",
         "data/apotheosis/pe_custom_conversions/apotheosis_emc.json": VALUE_PATH,
     }
-    out = ROOT / "build/apotheosis_emc-0.1.0+neoforge-1.21.1.jar"
+    out = ROOT / "build/emc-for-apotheosis-0.1.1+neoforge-1.21.1.jar"
     out.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as jar:
         for name, source in files.items():

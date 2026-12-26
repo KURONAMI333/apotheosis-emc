@@ -12,7 +12,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 CONVERSION = SRC / "data/apotheosis/pe_custom_conversions/apotheosis_emc.json"
-OUTPUT = ROOT / "build/emc-for-apotheosis-0.1.0+forge-1.20.1.jar"
+OUTPUT = ROOT / "build/emc-for-apotheosis-0.1.1+forge-1.20.1.jar"
 EXPECTED = {
     "apotheosis:gem_dust": 8192,
     "apotheosis:uncommon_material": 128,
@@ -28,14 +28,14 @@ def validate() -> dict[str, Path]:
     if metadata.get("modLoader") != "lowcodefml":
         raise ValueError("Forge data addon must use lowcodefml")
     mod = metadata.get("mods", [{}])[0]
-    if mod.get("modId") != "apotheosis_emc" or mod.get("version") != "0.1.0+forge1201":
+    if mod.get("modId") != "apotheosis_emc" or mod.get("version") != "0.1.1":
         raise ValueError("unexpected mod metadata")
     dependencies = {row["modId"]: row for row in metadata.get("dependencies", {}).get("apotheosis_emc", [])}
     for mod_id, version in {
         "forge": "[47,)",
         "minecraft": "[1.20.1]",
-        "projecte": "[1.0.1]",
-        "apotheosis": "[7.4.8]",
+        "projecte": "[1.0.1,)",
+        "apotheosis": "[7.4.8,)",
     }.items():
         row = dependencies.get(mod_id)
         if not row or row.get("mandatory") is not True or row.get("versionRange") != version:
